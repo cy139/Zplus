@@ -11,3 +11,9 @@ HOMEWORK2_1:非阻塞短按长亮灭，长按进入爆闪
 HOMEWORK2_2:呼吸灯2s加舵机，PSC:71 ARR:19999 CCR=500+(角度/180）*2000
 
 HOMEWORK2_3:ADC采集电压
+
+HOMEWORK3_1;用串口控制舵机
+
+HOMEWORK3_2_USB:USB虚拟串口控制舵机
+
+HOMEWORK3_3:利用串口的公共子字符串
