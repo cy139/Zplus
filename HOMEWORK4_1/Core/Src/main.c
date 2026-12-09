@@ -59,8 +59,8 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-volatile  uint8_t idx=0;
-volatile  uint8_t send_buf[20];//发送数位
+volatile  uint8_t idx=0;//发送数位
+volatile  uint8_t send_buf[20];//发送数组
 volatile uint8_t err=0;
 volatile uint8_t read_zijie [2]={0}; //接受二进制字节
 volatile uint8_t product_id = 0;
@@ -113,10 +113,9 @@ int main(void)
     if (HAL_I2C_Mem_Read(&hi2c1, 0x91, 0x00, I2C_MEMADD_SIZE_8BIT, read_zijie, 2, 100) == HAL_OK)//开始接收
       {//处理二进制数字
          int16_t raw_temp = (read_zijie[0] << 8) | read_zijie[1];
-         raw_temp = raw_temp >> 7; 
-         int temp_x2 = raw_temp; // 放大2倍
-        int zhengshu_part = temp_x2 / 2;
-        int xiaoshu_part = (temp_x2 % 2) * 5; // 
+         raw_temp = raw_temp >> 7; //跟着手册写的，说是去掉后7位无效玩意
+        int zhengshu_part = raw_temp/ 2;//手册说正式数据要除2
+        int xiaoshu_part = ( raw_temp %2) * 5; // 
     
     if (zhengshu_part >= 10) //算十位数
       {
