@@ -94,7 +94,7 @@ int main(void)
   MX_CAN_Init();
   /* USER CODE BEGIN 2 */
 HAL_CAN_Start(&hcan);//开CAN
-
+/*
 CAN_FilterTypeDef can_fil;//滤波结构体
 can_fil.FilterBank=0;
 can_fil.FilterMode=CAN_FILTERMODE_IDMASK;//掩码
@@ -107,7 +107,7 @@ can_fil.FilterFIFOAssignment=CAN_RX_FIFO0;//FIFO0仓库
 can_fil.FilterActivation=ENABLE;//开
 HAL_CAN_ConfigFilter(&hcan,&can_fil);
 
-HAL_CAN_ActivateNotification(&hcan,CAN_IT_RX_FIFO0_MSG_PENDING);//开中断
+HAL_CAN_ActivateNotification(&hcan,CAN_IT_RX_FIFO0_MSG_PENDING);//开中断*/
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -252,7 +252,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
       last_time=now_time;//消抖
 
      HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);//测试
-
+      mark++;
       TxHeader.StdId=0x123;  //B板的id号
       TxHeader.ExtId=0;//扩展不用
       TxHeader.RTR=CAN_RTR_DATA;//启动标准
