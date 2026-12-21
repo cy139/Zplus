@@ -17,3 +17,9 @@ HOMEWORK3_1;用串口控制舵机
 HOMEWORK3_2_USB:USB虚拟串口控制舵机
 
 HOMEWORK3_3:利用串口的公共子字符串
+
+HOMEWORK4_1:I2C协议测温
+
+HOMEWORK4_2:SPL写入与存储
+
+HOMEWORK4_3:CAN模块控制灯
