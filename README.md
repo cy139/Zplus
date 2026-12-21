@@ -22,4 +22,4 @@ HOMEWORK4_1:I2C协议测温
 
 HOMEWORK4_2:SPL写入与存储
 
-HOMEWORK4_3:CAN模块控制灯
+HOMEWORK4_3:CAN模块控制灯，A是发送板的代码，B是接收板的
