@@ -315,13 +315,13 @@ void StartTask05(void *argument)
     if (uart_ready == 1) //串口解析
     {
       uart_ready = 0;//清标志
-      if (uart_frame[0] == 0xA5&&CRC08_Calculate(uart_frame, 2) == uart_frame[2])
+      if (uart_frame[0]==0xA5&&CRC08_Calculate(uart_frame, 2)==uart_frame[2])
       {
         uint8_t angle = uart_frame[1];
-        if (angle > 180) 
-          {angle = 180;}
-        g_pc_angle_x10 = (uint16_t)angle * 10;
-        HAL_UART_Transmit(&huart1, uart_frame, 3, 100);
+        if (angle>180) 
+          {angle=180;}
+        g_pc_angle_x10=(uint16_t)angle*10;
+        HAL_UART_Transmit(&huart1,uart_frame,3,100);
         }
         }
         osDelay(10);
